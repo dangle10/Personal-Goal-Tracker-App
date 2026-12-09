@@ -1,0 +1,13 @@
+package com.example.personalgoaltracker
+import android.content.Intent
+import android.os.Bundle
+import android.widget.*
+class DayActivity : PgtUiActivity() {
+    private val store by lazy { PgtStore.get(this) }
+    private var day=PgtDates.today()
+    override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState); if(!PgtSession.ensure(this))return; setupUi(R.layout.activity_day);day=(savedInstanceState?.getString("day") ?: intent.getStringExtra("date"))?.takeIf{PgtDates.valid(it)} ?: PgtDates.today();findViewById<Button>(R.id.pgtChooseDate).setOnClickListener{PgtForms.datePicker(this,day){day=it;render()}};findViewById<Button>(R.id.pgtUiAddSchedule).setOnClickListener{PgtForms.event(this,store,day,null){render()}};findViewById<Button>(R.id.pgtUiWeek).setOnClickListener{startActivity(Intent(this,WeekDataActivity::class.java).putExtra("date",day))};findViewById<Button>(R.id.pgtUiMonth).setOnClickListener{startActivity(Intent(this,MonthActivity::class.java).putExtra("date",day))}}
+    override fun onSaveInstanceState(outState:Bundle){outState.putString("day",day);super.onSaveInstanceState(outState)}
+    override fun onResume(){super.onResume();if(!isFinishing && PgtSession.ensure(this))render()}
+    private fun render(){findViewById<TextView>(R.id.pgtDateTitle).text=PgtDates.display(day);val list=findViewById<LinearLayout>(R.id.pgtEvents);list.removeAllViews();val due=store.goals().filter{!store.completed(it)&&it.due==day}.map{it.name to it.id}+store.tasks().filter{!it.done&&it.due==day}.map{it.name to it.goalId};if(due.isNotEmpty()){list.addView(PgtVisual.label(this,"Deadline trong ngày",17f,bold=true));due.forEach{(n,id)->list.addView(PgtVisual.action(this,n){startActivity(Intent(this,GoalDetailActivity::class.java).putExtra("goalId",id))})}}
+        val events=store.events(day);if(events.isEmpty())list.addView(PgtVisual.label(this,"Chưa có hoạt động. Dùng nút + Thêm hoạt động để lên kế hoạch.",14f,PgtVisual.muted));events.forEach{e->list.addView(PgtVisual.card(this).apply{addView(PgtVisual.label(this@DayActivity,"${PgtDates.time(e.start)} – ${PgtDates.time(e.end)}",13f,PgtVisual.blue,true));addView(PgtVisual.label(this@DayActivity,e.name,17f,bold=true));addView(PgtVisual.label(this@DayActivity,if(e.ai)"Lịch AI" else if(e.taskId!=null||e.goalId!=null)"Công việc thuộc mục tiêu" else "Lịch cá nhân",12f,if(e.ai)0xFF6D28D9.toInt() else if(e.taskId!=null||e.goalId!=null)PgtVisual.blue else 0xFF15803D.toInt(),true));if(e.weekly)addView(PgtVisual.label(this@DayActivity,"Lặp hằng tuần",12f,PgtVisual.muted));addView(PgtVisual.action(this@DayActivity,"Sửa / Xóa"){PgtForms.eventMenu(this@DayActivity,store,day,e){render()}})})}}
+}

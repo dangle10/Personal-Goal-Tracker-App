@@ -1,0 +1,5 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/pgt_primary" android:state_focused="true"/>
+    <item android:color="@color/pgt_outline_variant" android:state_enabled="false"/>
+    <item android:color="@color/pgt_outline"/>
+</selector>

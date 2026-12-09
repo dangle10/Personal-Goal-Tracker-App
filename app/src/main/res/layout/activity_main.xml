@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/pgt_background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp"
+            android:layoutAnimation="@anim/pgt_stagger">
+
+            <!-- Hero -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/pgt_hero"
+                android:elevation="4dp"
+                android:outlineSpotShadowColor="@color/pgt_primary"
+                android:padding="28dp"
+                android:layout_marginBottom="20dp">
+                <FrameLayout
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/pgt_auth_logo_badge"
+                    android:elevation="3dp">
+                    <ImageView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/pgt_logo"
+                        android:contentDescription="Biểu tượng ứng dụng" />
+                </FrameLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="PERSONAL GOAL TRACKER"
+                    android:textColor="@color/pgt_on_primary_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Mục tiêu lớn,&#10;bước đi nhỏ."
+                    android:textColor="@color/pgt_on_primary"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:lineSpacingExtra="2sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Tổ chức lịch trình, theo dõi công việc và nhìn thấy tiến bộ của chính bạn."
+                    android:textColor="@color/pgt_on_primary_muted"
+                    android:textSize="15sp"
+                    android:lineSpacingExtra="2sp" />
+            </LinearLayout>
+
+            <!-- Feature list -->
+            <LinearLayout
+                style="@style/PgtM3.Card"
+                android:paddingTop="20dp"
+                android:paddingBottom="8dp"
+                android:layout_marginBottom="20dp">
+                <TextView
+                    style="@style/PgtM3.Text.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="Một nơi cho kế hoạch của bạn" />
+
+                <LinearLayout style="@style/PgtM3.SectionHeader" android:layout_marginBottom="14dp">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_target" />
+                    <TextView style="@style/PgtM3.Text.Body" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/pgt_on_surface" android:textSize="15sp" android:text="Quản lý mục tiêu và công việc" />
+                </LinearLayout>
+                <LinearLayout style="@style/PgtM3.SectionHeader" android:layout_marginBottom="14dp">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_calendar" android:backgroundTint="@color/pgt_teal_container" app:tint="@color/pgt_teal" />
+                    <TextView style="@style/PgtM3.Text.Body" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/pgt_on_surface" android:textSize="15sp" android:text="Thời khóa biểu cá nhân" />
+                </LinearLayout>
+                <LinearLayout style="@style/PgtM3.SectionHeader" android:layout_marginBottom="14dp">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_shield_check" android:backgroundTint="@color/pgt_success_container" app:tint="@color/pgt_success" />
+                    <TextView style="@style/PgtM3.Text.Body" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/pgt_on_surface" android:textSize="15sp" android:text="Quản lý mục tiêu offline sau khi đăng nhập" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnGetStarted"
+                style="@style/PgtM3.Button.Primary"
+                android:text="Bắt đầu"
+                app:icon="@drawable/pgt_ic_arrow_forward"
+                app:iconGravity="textEnd"
+                app:iconTint="@color/pgt_on_primary"
+                app:iconSize="20dp"
+                app:iconPadding="8dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

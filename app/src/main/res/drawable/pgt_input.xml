@@ -1,0 +1,4 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true"><shape android:shape="rectangle"><solid android:color="@color/pgt_surface"/><corners android:radius="14dp"/><stroke android:width="2dp" android:color="@color/pgt_primary"/></shape></item>
+    <item><shape android:shape="rectangle"><solid android:color="@color/pgt_surface_variant"/><corners android:radius="14dp"/><stroke android:width="1dp" android:color="@color/pgt_outline"/></shape></item>
+</selector>

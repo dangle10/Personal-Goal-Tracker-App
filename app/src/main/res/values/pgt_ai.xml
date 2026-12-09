@@ -1,0 +1,5 @@
+<resources>
+    <string name="pgt_ai_model" translatable="false">gemini-3.8-flash</string>
+    <string name="pgt_ai_fallback" translatable="false">gemini-4-hydrogen</string>
+    <string name="pgt_ai_fallback2" translatable="false">gemini-3.5-flash-lite</string>
+</resources>

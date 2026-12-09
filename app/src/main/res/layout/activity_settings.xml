@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/pgt_background">
+
+    <LinearLayout style="@style/PgtM3.TopBar">
+        <Button android:id="@+id/pgtUiBack" style="@style/PgtM3.IconButton" android:contentDescription="Quay lại" app:icon="@drawable/pgt_ic_arrow_back" />
+        <TextView style="@style/PgtM3.Text.Title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:accessibilityHeading="true" android:text="Cài đặt" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="20dp"
+            android:layoutAnimation="@anim/pgt_stagger">
+            <!-- Profile -->
+            <LinearLayout style="@style/PgtM3.Card" android:layout_marginBottom="16dp" android:paddingTop="18dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="8dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="8dp" android:layout_marginBottom="12dp">
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:padding="12dp"
+                        android:background="@drawable/pgt_circle"
+                        android:backgroundTint="@color/pgt_primary"
+                        android:src="@drawable/pgt_ic_person"
+                        app:tint="@color/pgt_on_primary"
+                        android:importantForAccessibility="no" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="14dp">
+                        <TextView style="@style/PgtM3.Text.Overline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TÀI KHOẢN" />
+                        <TextView android:id="@+id/pgtAccountName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/pgt_on_surface" android:textSize="16sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/pgt_divider" android:layout_marginBottom="6dp" />
+                <Button android:id="@+id/pgtChangePassword" style="@style/PgtM3.Button.Row" android:text="Đổi mật khẩu" app:icon="@drawable/pgt_ic_lock" />
+                <Button android:id="@+id/pgtRecoveryCode" style="@style/PgtM3.Button.Row" android:text="Tạo / đổi mã khôi phục" app:icon="@drawable/pgt_ic_key" />
+                <Button android:id="@+id/pgtLogout" style="@style/PgtM3.Button.Row" android:text="Đăng xuất" android:textColor="@color/pgt_error" app:icon="@drawable/pgt_ic_logout" app:iconTint="@color/pgt_error" app:rippleColor="#1FB91C1C" />
+            </LinearLayout>
+
+            <!-- Reminders -->
+            <LinearLayout style="@style/PgtM3.Card" android:layout_marginBottom="16dp" android:paddingTop="18dp">
+                <LinearLayout style="@style/PgtM3.SectionHeader">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_bell" android:backgroundTint="@color/pgt_warning_container" app:tint="@color/pgt_warning" />
+                    <TextView style="@style/PgtM3.Text.Section" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Nhắc nhở" />
+                </LinearLayout>
+                <Switch android:id="@+id/pgtRemindTasks" style="@style/PgtM3.Switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Nhắc nhở công việc" android:drawableStart="@drawable/pgt_ic_checklist" android:drawablePadding="14dp" android:drawableTint="@color/pgt_on_surface_variant" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/pgt_divider" android:layout_marginStart="38dp" />
+                <Switch android:id="@+id/pgtRemindRisk" style="@style/PgtM3.Switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Cảnh báo nguy cơ trễ hạn" android:drawableStart="@drawable/pgt_ic_warning" android:drawablePadding="14dp" android:drawableTint="@color/pgt_on_surface_variant" />
+                <TextView style="@style/PgtM3.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginBottom="4dp" android:drawableStart="@drawable/pgt_ic_info_16" android:drawablePadding="6dp" android:drawableTint="@color/pgt_on_surface_variant" android:text="Nhắc nhở chạy định kỳ, có thể chậm do tiết kiệm pin." />
+            </LinearLayout>
+
+            <!-- Data -->
+            <LinearLayout style="@style/PgtM3.Card" android:layout_marginBottom="16dp" android:paddingTop="18dp" android:paddingStart="12dp" android:paddingEnd="12dp">
+                <LinearLayout style="@style/PgtM3.SectionHeader" android:paddingStart="6dp">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_backup" android:backgroundTint="@color/pgt_teal_container" app:tint="@color/pgt_teal" />
+                    <TextView style="@style/PgtM3.Text.Section" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Dữ liệu" />
+                </LinearLayout>
+                <Button android:id="@+id/pgtUiBackup" style="@style/PgtM3.Button.Row" android:text="Sao lưu dữ liệu" app:icon="@drawable/pgt_ic_backup" />
+                <Button android:id="@+id/pgtUiRestore" style="@style/PgtM3.Button.Row" android:text="Khôi phục từ JSON" app:icon="@drawable/pgt_ic_restore" />
+                <Button android:id="@+id/pgtUiData" style="@style/PgtDanger" android:layout_marginTop="8dp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:text="Xóa toàn bộ dữ liệu" app:icon="@drawable/pgt_ic_delete" app:iconGravity="textStart" />
+            </LinearLayout>
+
+            <!-- About -->
+            <LinearLayout style="@style/PgtM3.Card" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="16dp" android:paddingBottom="16dp">
+                <FrameLayout android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/pgt_soft_blue">
+                    <ImageView android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="center" android:src="@drawable/pgt_logo" android:importantForAccessibility="no" />
+                </FrameLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="14dp">
+                    <TextView style="@style/PgtM3.Text.Overline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="THÔNG TIN ỨNG DỤNG" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Personal Goal Tracker" android:textColor="@color/pgt_on_surface" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView style="@style/PgtM3.Text.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Phiên bản 1.0 · Kotlin + XML" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/pgt_navigation" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

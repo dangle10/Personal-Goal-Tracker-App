@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/pgt_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
+
+        <include layout="@layout/pgt_auth_hero" />
+
+        <!-- Heading -->
+        <TextView
+            android:id="@+id/authTitle"
+            style="@style/PgtM3.Text.Headline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:accessibilityHeading="true"
+            android:text="Chào mừng trở lại" />
+
+        <TextView
+            android:id="@+id/authSubtitle"
+            style="@style/PgtM3.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:text="Đăng nhập để tiếp tục mục tiêu của bạn" />
+
+        <!-- Form card -->
+        <LinearLayout style="@style/PgtM3.Card">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/PgtM3.TextField"
+                android:hint="Tên hiển thị"
+                android:visibility="gone"
+                app:startIconDrawable="@drawable/pgt_ic_person"
+                app:startIconContentDescription="Tên hiển thị">
+                <com.example.personalgoaltracker.PgtTextField
+                    android:id="@+id/authName"
+                    style="@style/PgtM3.TextFieldInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords"
+                    android:imeOptions="actionNext"
+                    android:maxLength="60"
+                    android:singleLine="true"
+                    android:visibility="gone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/PgtM3.TextField"
+                android:hint="Tên tài khoản"
+                app:startIconDrawable="@drawable/pgt_ic_account"
+                app:startIconContentDescription="Tên tài khoản">
+                <com.example.personalgoaltracker.PgtTextField
+                    android:id="@+id/authUser"
+                    style="@style/PgtM3.TextFieldInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="username"
+                    android:inputType="textNoSuggestions"
+                    android:imeOptions="actionNext"
+                    android:maxLength="40"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/PgtM3.TextField"
+                android:hint="Mã khôi phục"
+                android:visibility="gone"
+                app:startIconDrawable="@drawable/pgt_ic_key"
+                app:startIconContentDescription="Mã khôi phục">
+                <com.example.personalgoaltracker.PgtTextField
+                    android:id="@+id/authRecovery"
+                    style="@style/PgtM3.TextFieldInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textNoSuggestions"
+                    android:imeOptions="actionNext"
+                    android:maxLength="80"
+                    android:saveEnabled="false"
+                    android:visibility="gone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/PgtM3.TextField.Password"
+                android:layout_marginBottom="0dp"
+                android:hint="Mật khẩu"
+                app:startIconDrawable="@drawable/pgt_ic_lock"
+                app:startIconContentDescription="Mật khẩu">
+                <com.example.personalgoaltracker.PgtTextField
+                    android:id="@+id/authPassword"
+                    style="@style/PgtM3.TextFieldInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="password"
+                    android:inputType="textPassword"
+                    android:maxLength="128"
+                    android:saveEnabled="false" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- "Forgot password" sits neatly at the bottom-right of the password field -->
+            <Button
+                android:id="@+id/authForgot"
+                style="@style/PgtM3.Button.Link"
+                android:layout_gravity="end"
+                android:layout_marginEnd="-12dp"
+                android:text="Quên mật khẩu?" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/PgtM3.TextField.Password"
+                android:layout_marginTop="12dp"
+                android:hint="Nhập lại mật khẩu"
+                android:visibility="gone"
+                app:startIconDrawable="@drawable/pgt_ic_shield_check"
+                app:startIconContentDescription="Nhập lại mật khẩu">
+                <com.example.personalgoaltracker.PgtTextField
+                    android:id="@+id/authConfirm"
+                    style="@style/PgtM3.TextFieldInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:maxLength="128"
+                    android:saveEnabled="false"
+                    android:visibility="gone" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/authError"
+                style="@style/PgtM3.Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/pgt_error" />
+
+            <Button
+                android:id="@+id/authSubmit"
+                style="@style/PgtM3.Button.Primary"
+                android:layout_marginTop="6dp"
+                android:text="Đăng nhập" />
+
+            <Button
+                android:id="@+id/authSwitch"
+                style="@style/PgtM3.Button.Link"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:text="Chưa có tài khoản? Đăng ký" />
+        </LinearLayout>
+
+        <!-- Footer note -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/pgt_ic_lock"
+                app:tint="@color/pgt_on_surface_variant"
+                android:importantForAccessibility="no" />
+            <TextView
+                style="@style/PgtM3.Text.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Dữ liệu riêng trên thiết bị · Không cần Internet. Lưu mã khôi phục để lấy lại quyền truy cập khi quên mật khẩu." />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,2 @@
+<!-- Transparent spacer used as LinearLayout divider between dynamically added rows. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><size android:width="6dp" android:height="6dp"/><solid android:color="@android:color/transparent"/></shape>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/pgt_background">
+
+    <!-- Large title header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="8dp">
+        <TextView style="@style/PgtM3.Text.Headline" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:text="Mục tiêu của tôi" />
+        <TextView style="@style/PgtM3.Text.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Lập kế hoạch và theo dõi tiến độ mỗi ngày" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="20dp"
+            android:layoutAnimation="@anim/pgt_stagger">
+
+            <!-- New goal -->
+            <LinearLayout style="@style/PgtM3.Card" android:layout_marginBottom="20dp" android:paddingTop="18dp">
+                <LinearLayout style="@style/PgtM3.SectionHeader">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_plus" />
+                    <TextView style="@style/PgtM3.Text.Section" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Bắt đầu mục tiêu mới" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/pgtGoalSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:background="@drawable/pgt_pill"
+                    android:drawableStart="@drawable/pgt_ic_trending_16"
+                    android:drawablePadding="6dp"
+                    android:drawableTint="@color/pgt_primary"
+                    android:gravity="center_vertical"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:textColor="@color/pgt_on_primary_container"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/PgtM3.TextField"
+                    android:hint="Tên mục tiêu (có thể nhập sau)"
+                    app:startIconDrawable="@drawable/pgt_ic_flag"
+                    app:startIconContentDescription="Tên mục tiêu">
+                    <com.example.personalgoaltracker.PgtTextField
+                        android:id="@+id/edtGoal"
+                        style="@style/PgtM3.TextFieldInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences"
+                        android:imeOptions="actionDone"
+                        android:singleLine="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Button
+                    android:id="@+id/btnAddGoal"
+                    style="@style/PgtButton"
+                    android:layout_width="match_parent"
+                    android:text="Thêm mục tiêu"
+                    app:icon="@drawable/pgt_ic_plus" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                    <Button
+                        android:id="@+id/btnOpenStats"
+                        style="@style/PgtSecondary"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="Thống kê"
+                        app:icon="@drawable/pgt_ic_stats"
+                        app:iconGravity="textStart" />
+                    <Button
+                        android:id="@+id/btnOpenSettings"
+                        style="@style/PgtSecondary"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="Cài đặt"
+                        app:icon="@drawable/pgt_ic_settings"
+                        app:iconGravity="textStart" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- List + filters -->
+            <TextView style="@style/PgtM3.Text.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginBottom="12dp" android:text="Danh sách mục tiêu" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/PgtM3.TextField"
+                app:hintEnabled="false"
+                app:boxBackgroundColor="@color/pgt_surface"
+                app:endIconMode="clear_text"
+                app:startIconDrawable="@drawable/pgt_ic_search"
+                app:startIconContentDescription="Tìm kiếm">
+                <com.example.personalgoaltracker.PgtTextField
+                    android:id="@+id/pgtGoalSearch"
+                    style="@style/PgtM3.TextFieldInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Tìm theo tên mục tiêu"
+                    android:inputType="text"
+                    android:imeOptions="actionSearch"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Spinner
+                android:id="@+id/pgtGoalFilter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:contentDescription="Lọc mục tiêu" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="16dp">
+                <Spinner
+                    android:id="@+id/pgtCategoryFilter"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:contentDescription="Lọc nhóm" />
+                <Spinner
+                    android:id="@+id/pgtHorizonFilter"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    android:contentDescription="Lọc thời hạn" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/goalContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:animateLayoutChanges="false" />
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/pgt_navigation" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

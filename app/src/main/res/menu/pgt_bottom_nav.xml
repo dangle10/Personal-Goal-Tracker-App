@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/pgtNavHome" android:icon="@drawable/pgt_ic_home" android:title="Trang chủ"/>
+    <item android:id="@+id/pgtNavCalendar" android:icon="@drawable/pgt_ic_calendar" android:title="Lịch"/>
+    <item android:id="@+id/pgtNavGoals" android:icon="@drawable/pgt_ic_target" android:title="Mục tiêu"/>
+    <item android:id="@+id/pgtNavStats" android:icon="@drawable/pgt_ic_stats" android:title="Thống kê"/>
+    <item android:id="@+id/pgtNavSettings" android:icon="@drawable/pgt_ic_account" android:title="Cá nhân"/>
+</menu>

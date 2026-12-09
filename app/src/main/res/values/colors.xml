@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PGT design tokens. Reuse these (not raw hex) on new screens. Text colours meet WCAG AA on surface/background. -->
+<resources>
+    <!-- Brand -->
+    <color name="pgt_primary">#2058B5</color>
+    <color name="pgt_primary_dark">#143A78</color>
+    <color name="pgt_primary_light">#3B7BE0</color>
+    <color name="pgt_on_primary">#FFFFFF</color>
+    <color name="pgt_on_primary_muted">#DCE9FF</color>
+    <color name="pgt_primary_container">#E3ECFB</color>
+    <color name="pgt_on_primary_container">#0E2F66</color>
+    <color name="pgt_link">#194A9C</color>
+    <!-- Neutrals -->
+    <color name="pgt_background">#F2F5FA</color>
+    <color name="pgt_surface">#FFFFFF</color>
+    <color name="pgt_surface_variant">#F7F9FD</color>
+    <color name="pgt_on_surface">#172B4D</color>
+    <color name="pgt_on_surface_variant">#55667E</color>
+    <color name="pgt_outline">#C5D0DE</color>
+    <color name="pgt_outline_variant">#E3EAF4</color>
+    <!-- Status -->
+    <color name="pgt_error">#B91C1C</color>
+    <color name="pgt_success">#15803D</color>
+    <!-- Effects -->
+    <color name="pgt_shadow">#332058B5</color>
+    <color name="pgt_hero_shape">#1AFFFFFF</color>
+    <color name="pgt_hero_shape_strong">#26FFFFFF</color>
+    <!-- Semantic containers (tonal backgrounds for chips, tiles, icon badges) -->
+    <color name="pgt_success_container">#E5F5EB</color>
+    <color name="pgt_warning">#B45309</color>
+    <color name="pgt_warning_container">#FFF2E0</color>
+    <color name="pgt_error_container">#FDECEC</color>
+    <color name="pgt_ai">#6D28D9</color>
+    <color name="pgt_ai_container">#F1EAFE</color>
+    <color name="pgt_ai_dark">#4C1D95</color>
+    <color name="pgt_teal">#0F766E</color>
+    <color name="pgt_teal_container">#E2F4F2</color>
+    <color name="pgt_divider">#EDF1F7</color>
+    <color name="pgt_hero_track">#40FFFFFF</color>
+    <color name="pgt_ripple_primary">#1F2058B5</color>
+</resources>

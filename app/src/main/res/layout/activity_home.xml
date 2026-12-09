@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/pgt_background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="20dp"
+            android:layoutAnimation="@anim/pgt_stagger">
+
+            <!-- ===== Hero: greeting + stats ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/pgt_hero"
+                android:elevation="4dp"
+                android:outlineSpotShadowColor="@color/pgt_primary"
+                android:padding="20dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tvTodayDate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/pgt_on_primary_muted"
+                            android:textSize="13sp" />
+                        <TextView
+                            android:id="@+id/tvWelcome"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Xin chào!"
+                            android:textColor="@color/pgt_on_primary"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:maxLines="2"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="12dp"
+                        android:background="@drawable/pgt_auth_logo_badge"
+                        android:elevation="2dp">
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/pgt_logo"
+                            android:importantForAccessibility="no" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="18dp">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/pgt_glass_chip"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+                        <TextView android:id="@+id/homeActiveCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textColor="@color/pgt_on_primary" android:textSize="24sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đang làm" android:textColor="@color/pgt_on_primary_muted" android:textSize="12sp" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/pgt_glass_chip"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+                        <TextView android:id="@+id/homeDoneCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textColor="@color/pgt_on_primary" android:textSize="24sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hoàn thành" android:textColor="@color/pgt_on_primary_muted" android:textSize="12sp" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/pgt_glass_chip"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+                        <TextView android:id="@+id/homeRiskCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0" android:textColor="@color/pgt_on_primary" android:textSize="24sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Có nguy cơ" android:textColor="@color/pgt_on_primary_muted" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== Notices banner (text filled in by code) ===== -->
+            <Button
+                android:id="@+id/pgtHomeNotices"
+                style="@style/PgtM3.Button.Tonal"
+                android:minHeight="56dp"
+                android:gravity="start|center_vertical"
+                android:textAlignment="viewStart"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:layout_marginBottom="16dp"
+                android:text="Thông báo &amp; deadline"
+                android:textColor="@color/pgt_warning"
+                app:backgroundTint="@color/pgt_warning_container"
+                app:icon="@drawable/pgt_ic_bell"
+                app:iconTint="@color/pgt_warning"
+                app:iconGravity="start"
+                app:iconPadding="12dp"
+                app:rippleColor="#1FB45309" />
+
+            <!-- ===== Quick actions ===== -->
+            <TextView
+                style="@style/PgtM3.Text.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="10dp"
+                android:text="Tiện ích" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="-4dp"
+                android:layout_marginEnd="-4dp"
+                android:layout_marginBottom="16dp">
+                <Button
+                    android:id="@+id/quickGoals"
+                    style="@style/PgtM3.Button.Tile"
+                    android:text="Mục tiêu"
+                    android:textColor="@color/pgt_on_primary_container"
+                    app:backgroundTint="@color/pgt_primary_container"
+                    app:icon="@drawable/pgt_ic_target"
+                    app:iconTint="@color/pgt_primary" />
+                <Button
+                    android:id="@+id/quickCalendar"
+                    style="@style/PgtM3.Button.Tile"
+                    android:text="Lịch tuần"
+                    android:textColor="#0B4F49"
+                    app:backgroundTint="@color/pgt_teal_container"
+                    app:icon="@drawable/pgt_ic_calendar"
+                    app:iconTint="@color/pgt_teal"
+                    app:rippleColor="#1F0F766E" />
+                <Button
+                    android:id="@+id/btnStats"
+                    style="@style/PgtM3.Button.Tile"
+                    android:text="Thống kê"
+                    android:textColor="@color/pgt_ai_dark"
+                    app:backgroundTint="@color/pgt_ai_container"
+                    app:icon="@drawable/pgt_ic_stats"
+                    app:iconTint="@color/pgt_ai"
+                    app:rippleColor="#1F6D28D9" />
+                <Button
+                    android:id="@+id/btnSettings"
+                    style="@style/PgtM3.Button.Tile"
+                    android:text="Cá nhân"
+                    android:textColor="#7A3A06"
+                    app:backgroundTint="@color/pgt_warning_container"
+                    app:icon="@drawable/pgt_ic_account"
+                    app:iconTint="@color/pgt_warning"
+                    app:rippleColor="#1FB45309" />
+            </LinearLayout>
+
+            <!-- ===== Today ===== -->
+            <LinearLayout style="@style/PgtM3.Card" android:layout_marginBottom="16dp" android:paddingTop="18dp">
+                <LinearLayout style="@style/PgtM3.SectionHeader">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_clock" />
+                    <TextView style="@style/PgtM3.Text.Section" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Kế hoạch hôm nay" />
+                    <TextView
+                        android:id="@+id/homeTodayCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/pgt_pill"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/pgt_on_primary_container"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnNextActivity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/pgt_soft_blue"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <TextView style="@style/PgtM3.Text.Overline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="HOẠT ĐỘNG TIẾP THEO" android:textColor="@color/pgt_link" />
+                    <TextView
+                        android:id="@+id/tvPgtNextName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Chưa có hoạt động"
+                        android:textColor="@color/pgt_on_surface"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvPgtNextTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:drawableStart="@drawable/pgt_ic_clock_16"
+                        android:drawablePadding="6dp"
+                        android:drawableTint="@color/pgt_primary"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/pgt_link"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:drawableEnd="@drawable/pgt_ic_chevron_right_16"
+                        android:drawableTint="@color/pgt_primary"
+                        android:gravity="center_vertical"
+                        android:text="Xem chi tiết"
+                        android:textColor="@color/pgt_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/todayTimeline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="8dp" />
+
+                <Button
+                    android:id="@+id/btnViewWeek"
+                    style="@style/PgtM3.Button.Link"
+                    android:layout_gravity="end"
+                    android:layout_marginEnd="-8dp"
+                    android:text="Xem thời khóa biểu"
+                    app:icon="@drawable/pgt_ic_chevron_right"
+                    app:iconGravity="textEnd"
+                    app:iconPadding="2dp" />
+            </LinearLayout>
+
+            <!-- ===== Goal needing attention ===== -->
+            <LinearLayout style="@style/PgtM3.Card" android:layout_marginBottom="16dp" android:paddingTop="18dp">
+                <LinearLayout style="@style/PgtM3.SectionHeader">
+                    <ImageView style="@style/PgtM3.IconBadge" android:src="@drawable/pgt_ic_flag" android:backgroundTint="@color/pgt_warning_container" app:tint="@color/pgt_warning" />
+                    <TextView style="@style/PgtM3.Text.Section" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Mục tiêu cần chú ý" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/goalCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/pgt_ui_card"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="16dp">
+                    <TextView
+                        android:id="@+id/tvPgtGoalName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Chưa có mục tiêu"
+                        android:textColor="@color/pgt_on_surface"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvPgtGoalDue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/pgt_on_surface_variant"
+                        android:textSize="13sp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="12dp">
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/homeGoalProgress"
+                            style="@style/PgtM3.Progress"
+                            android:layout_width="0dp"
+                            android:layout_weight="1" />
+                        <TextView
+                            android:id="@+id/tvPgtGoalProgress"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minWidth="44dp"
+                            android:gravity="end"
+                            android:layout_marginStart="12dp"
+                            android:text="0%"
+                            android:textColor="@color/pgt_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnAllGoals"
+                    style="@style/PgtM3.Button.Link"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="-8dp"
+                    android:text="Xem tất cả mục tiêu"
+                    app:icon="@drawable/pgt_ic_chevron_right"
+                    app:iconGravity="textEnd"
+                    app:iconPadding="2dp" />
+            </LinearLayout>
+
+            <!-- ===== AI assistant ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/pgt_ai_hero"
+                android:elevation="3dp"
+                android:outlineSpotShadowColor="@color/pgt_ai"
+                android:padding="20dp"
+                android:layout_marginBottom="8dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <ImageView
+                        style="@style/PgtM3.IconBadge"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/pgt_ic_ai"
+                        android:backgroundTint="#2EFFFFFF"
+                        app:tint="@color/pgt_on_primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AI Assistant" android:textColor="@color/pgt_on_primary" android:textSize="17sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Trợ lý Gemini · Lập kế hoạch và phân tích tiến độ" android:textColor="@color/pgt_on_primary_muted" android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <Button
+                    android:id="@+id/btnAskAI"
+                    style="@style/PgtM3.Button.Tonal"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="Mở trợ lý AI"
+                    android:textColor="@color/pgt_ai_dark"
+                    app:backgroundTint="@color/pgt_surface"
+                    app:icon="@drawable/pgt_ic_chat"
+                    app:iconTint="@color/pgt_ai"
+                    app:iconGravity="textStart"
+                    app:rippleColor="#1F6D28D9" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/pgt_navigation" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

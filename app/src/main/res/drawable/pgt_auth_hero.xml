@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auth banner: diagonal brand gradient + soft translucent circles as a light pattern. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:type="linear" android:angle="315" android:startColor="@color/pgt_primary_light" android:centerColor="@color/pgt_primary" android:endColor="@color/pgt_primary_dark"/>
+            <corners android:radius="24dp"/>
+        </shape>
+    </item>
+    <item android:width="190dp" android:height="190dp" android:gravity="top|end" android:top="-70dp" android:right="-60dp">
+        <shape android:shape="oval"><solid android:color="@color/pgt_hero_shape"/></shape>
+    </item>
+    <item android:width="120dp" android:height="120dp" android:gravity="top|end" android:top="-30dp" android:right="-20dp">
+        <shape android:shape="oval"><stroke android:width="1.5dp" android:color="@color/pgt_hero_shape_strong"/></shape>
+    </item>
+    <item android:width="110dp" android:height="110dp" android:gravity="bottom|end" android:bottom="-50dp" android:right="70dp">
+        <shape android:shape="oval"><solid android:color="@color/pgt_hero_shape"/></shape>
+    </item>
+    <item android:width="10dp" android:height="10dp" android:gravity="top|end" android:top="26dp" android:right="150dp">
+        <shape android:shape="oval"><solid android:color="@color/pgt_hero_shape_strong"/></shape>
+    </item>
+</layer-list>

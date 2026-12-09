@@ -1,0 +1,2 @@
+<!-- Neutral circle; tint per use with android:backgroundTint for icon badges. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval"><solid android:color="#FFFFFFFF"/></shape>
